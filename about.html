@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About Us | Altra Group</title>
+
+<!-- Icon font (Material Symbols is actually used for icons in this page) -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============================================================
+     GLOBAL RESET — declared once (was duplicated 6x, and the
+     overflow:hidden / height:auto !important rules were only
+     needed for the old Wix-iframe embedding — removed here since
+     this is now a normal standalone page)
+     ============================================================ */
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #ffffff;
+  }
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  /* ============================================================
+     SHARED REVEAL-ON-SCROLL ANIMATION — declared once globally.
+     Every section previously shipped its own near-identical copy
+     of this (some named .reveal-item, some .reveal); unified here
+     under one name/timing so all sections animate consistently.
+     ============================================================ */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s ease-out, transform .8s ease-out; }
+  .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity .8s ease-out, transform .8s ease-out; }
+  .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity .8s ease-out, transform .8s ease-out; }
+  .reveal.active, .reveal-left.active, .reveal-right.active { opacity: 1; transform: translate(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; }
+  }
+
+  /* ============================================================
+     1. HERO SECTION
+     ============================================================ */
+  .about-hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10%;
+    background: #0a0a0a;
+  }
+  .about-hero-container {
+    flex: 1;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 5;
+  }
+  .about-hero-bg { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+  .about-hero-bg img {
+    width: 100%; height: 100%; object-fit: cover;
+    animation: heroZoom 18s ease-in-out infinite alternate;
+  }
+  .about-overlay {
+    position: absolute; inset: 0; z-index: 2;
+    background: linear-gradient(90deg, rgba(0,0,0,.90) 0%, rgba(0,0,0,.80) 35%, rgba(0,0,0,.45) 70%, rgba(0,0,0,.20) 100%);
+  }
+  .about-overlay::after {
+    content: ''; position: absolute; width: 600px; height: 600px; top: -250px; right: -200px;
+    background: radial-gradient(circle, rgba(175,16,26,.25), transparent 70%);
+    filter: blur(120px); pointer-events: none;
+  }
+  .breadcrumb { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+  .breadcrumb a { color: rgba(255,255,255,.7); text-decoration: none; transition: color .3s ease; }
+  .breadcrumb a:hover { color: #ffffff; }
+  .breadcrumb .separator { color: rgba(255,255,255,.3); }
+  .breadcrumb span:not(.separator) { color: #ffb3ac; }
+  .about-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 800; color: #ffffff;
+    line-height: 1.05; letter-spacing: -0.03em; text-transform: uppercase; margin: 0;
+  }
+  .hero-accent-line {
+    width: 80px; height: 4px; margin-top: 28px;
+    background: linear-gradient(90deg, #af101a, #ff3b4d); position: relative; border-radius: 2px;
+  }
+  .hero-accent-line::after {
+    content: ''; position: absolute; right: -8px; top: 50%; width: 12px; height: 12px; border-radius: 50%;
+    background: #ff3b4d; transform: translateY(-50%); box-shadow: 0 0 15px rgba(255,59,77,.6);
+  }
+  @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+  @media (max-width: 768px) {
+    .about-hero { padding: 10%; min-height: auto; }
+    .about-overlay { background: linear-gradient(to top, rgba(0,0,0,.95) 0%, rgba(0,0,0,.8) 40%, rgba(0,0,0,.6) 70%, rgba(0,0,0,.5) 100%), linear-gradient(90deg, rgba(0,0,0,.9) 0%, rgba(0,0,0,.7) 50%, rgba(0,0,0,.5) 100%); }
+    .about-title { font-size: clamp(2.2rem, 8vw, 3.8rem); }
+    .hero-accent-line { width: 60px; margin-top: 20px; }
+    .hero-accent-line::after { width: 10px; height: 10px; right: -6px; }
+  }
+  @media (max-width: 480px) {
+    .about-hero { padding: 8% 6%; }
+    .about-title { font-size: 2rem; }
+  }
+
+  /* ============================================================
+     2. ABOUT ALTRA GROUP SECTION — class names below are scoped
+     under .about-intro because .section-tag / .section-heading /
+     .section-subheading / .section-desc are reused (with
+     different values) by three other sections further down. In
+     the original files these all shared the same class names, so
+     combining them naively would let the last section's rules
+     silently overwrite every earlier section's typography.
+     ============================================================ */
+  .about-intro {
+    position: relative; width: 100%; min-height: 100vh; display: flex; flex-direction: column;
+    background: #ffffff; padding: 10%;
+  }
+  .about-intro .section-tag { color: #af101a; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; display: block; text-align: left; margin-bottom: 1rem; }
+  .about-intro .section-heading { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; color: #111111; text-align: left; max-width: 1000px; margin: 0 0 80px 0; }
+  .about-intro .section-subheading { font-size: 1.25rem; line-height: 1.3; font-weight: 600; color: #111111; margin-bottom: 15px; }
+  .about-intro .section-desc { font-size: .875rem; line-height: 1.7; color: #5f5e5e; font-weight: 400; margin: 0; }
+
+  .about-container { flex: 1; max-width: 1400px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .about-glow { position: absolute; width: 600px; height: 600px; top: -250px; right: -250px; background: radial-gradient(circle, rgba(175,16,26,.08), transparent 70%); filter: blur(100px); pointer-events: none; z-index: 0; }
+  .about-glow-secondary { position: absolute; width: 500px; height: 500px; bottom: -200px; left: -200px; background: radial-gradient(circle, rgba(175,16,26,.05), transparent 70%); filter: blur(90px); pointer-events: none; z-index: 0; }
+  .intro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 80px; position: relative; z-index: 1; }
+  .intro-item { position: relative; }
+  .intro-image { overflow: hidden; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,.08); }
+  .intro-image img { width: 100%; height: 400px; object-fit: cover; transition: transform 1s cubic-bezier(.22,1,.36,1), filter 1s ease; filter: saturate(.95); }
+  .intro-item:hover .intro-image img { transform: scale(1.08); filter: saturate(1.1) contrast(1.05); }
+  .intro-card { position: relative; width: 88%; margin-top: -80px; margin-left: auto; background: #ffffff; padding: 35px; border-left: 4px solid #af101a; border-radius: 8px; box-shadow: 0 20px 50px rgba(0,0,0,.07); transition: transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s ease; z-index: 2; }
+  .intro-item:hover .intro-card { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(175,16,26,.1); }
+  .intro-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 3px; background: linear-gradient(90deg, #af101a, #ff3b4d); transition: width .6s cubic-bezier(.22,1,.36,1); border-radius: 0 0 8px 0; }
+  .intro-item:hover .intro-card::after { width: 100%; }
+
+  @media (max-width: 1024px) {
+    .about-intro { padding: 10%; min-height: auto; }
+    .intro-grid { gap: 50px; }
+    .intro-card { width: 92%; padding: 30px; }
+    .intro-image img { height: 350px; }
+  }
+  @media (max-width: 768px) {
+    .about-intro { padding: 10%; min-height: auto; }
+    .about-intro .section-heading { margin-bottom: 60px; }
+    .intro-grid { grid-template-columns: 1fr; gap: 60px; }
+    .intro-image img { height: 280px; }
+    .intro-card { width: 92%; margin-top: -50px; padding: 25px; }
+  }
+  @media (max-width: 480px) {
+    .about-intro { padding: 8% 6%; }
+    .about-intro .section-heading { margin-bottom: 40px; }
+    .intro-grid { gap: 50px; }
+    .intro-image img { height: 220px; }
+    .intro-card { width: 95%; margin-top: -40px; padding: 20px; }
+    .about-intro .section-subheading { font-size: 1.125rem; }
+  }
+
+  /* ============================================================
+     3. JOURNEY SECTION
+     ============================================================ */
+  .journey-section {
+    position: relative; width: 100%; min-height: 100vh; display: flex; flex-direction: column;
+    background: #f8f8f8; padding: 10%;
+  }
+  .journey-section .section-tag { color: #af101a; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; display: block; text-align: left; margin-bottom: 1rem; }
+  .journey-section .section-heading { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; color: #111111; text-align: left; max-width: 900px; margin: 0 0 60px 0; }
+
+  .journey-container { flex: 1; max-width: 1400px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
+  .journey-glow { position: absolute; width: 500px; height: 500px; top: -150px; left: -200px; background: radial-gradient(circle, rgba(175,16,26,.06), transparent 70%); filter: blur(80px); pointer-events: none; z-index: 0; }
+
+  .timeline-nav { display: flex; background: #ffffff; border: 1px solid #ececec; border-radius: 8px; margin-bottom: 60px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.04); position: relative; }
+  .timeline-nav::after { content: ''; position: absolute; bottom: 0; left: 0; height: 3px; width: var(--indicator-width, 20%); background: linear-gradient(90deg, #af101a, #ff3b4d); transform: translateX(var(--indicator-left, 0)); transition: transform .4s cubic-bezier(.22,1,.36,1); z-index: 2; }
+  .timeline-btn { flex: 1; border: none; background: transparent; padding: 22px 10px; cursor: pointer; font-size: 1rem; font-weight: 600; color: #777777; transition: color .3s ease, background .3s ease; position: relative; z-index: 1; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+  .timeline-btn:hover { color: #111; background: rgba(175,16,26,.02); }
+  .timeline-btn.active { color: #af101a; background: #ffffff; }
+
+  .timeline-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; transition: opacity .4s ease, transform .4s cubic-bezier(.22,1,.36,1); }
+  .timeline-content.switching { opacity: 0; transform: translateY(15px); }
+  .timeline-image { overflow: hidden; border-radius: 12px; box-shadow: 0 25px 50px -12px rgba(0,0,0,.15); position: relative; }
+  .timeline-image::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(175,16,26,.2), transparent 50%); opacity: 0; transition: opacity .5s ease; z-index: 1; }
+  .timeline-image:hover::before { opacity: 1; }
+  .timeline-image img { width: 100%; height: 480px; object-fit: cover; transition: transform .8s cubic-bezier(.22,1,.36,1); display: block; }
+  .timeline-image:hover img { transform: scale(1.05); }
+
+  .timeline-year { color: #af101a; font-size: .875rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; display: inline-block; margin-bottom: .75rem; }
+  .timeline-text h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; color: #111111; margin: 0 0 15px; }
+  .timeline-text p { font-size: .875rem; line-height: 1.7; color: #5f5e5e; margin: 0 0 30px; }
+  .timeline-text ul { list-style: none; padding: 0; margin: 0; }
+  .timeline-text li { position: relative; padding-left: 25px; margin-bottom: 12px; font-size: .875rem; line-height: 1.5; color: #444444; }
+  .timeline-text li::before { content: ''; width: 12px; height: 2px; background: #af101a; position: absolute; left: 0; top: 10px; border-radius: 2px; }
+
+  @media (max-width: 1024px) {
+    .journey-section { padding: 10%; min-height: auto; }
+    .timeline-content { gap: 40px; }
+    .timeline-image img { height: 400px; }
+  }
+  @media (max-width: 768px) {
+    .journey-section { padding: 10%; min-height: auto; }
+    .journey-section .section-heading { margin-bottom: 40px; }
+    .timeline-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .timeline-nav::-webkit-scrollbar { display: none; }
+    .timeline-btn { flex: unset; min-width: 100px; padding: 18px 15px; scroll-snap-align: start; }
+    .timeline-content { grid-template-columns: 1fr; }
+    .timeline-image img { height: 300px; }
+    .timeline-image { order: 1; }
+    .timeline-text { order: 2; }
+  }
+  @media (max-width: 480px) {
+    .journey-section { padding: 8% 6%; }
+    .timeline-image img { height: 240px; }
+    .timeline-btn { min-width: 85px; font-size: .9rem; padding: 15px 10px; }
+  }
+
+  /* ============================================================
+     4. ACHIEVEMENT SECTION (dark)
+     ============================================================ */
+  .achievement-section {
+    position: relative; width: 100%; min-height: 100vh; display: flex; flex-direction: column;
+    background: #111111; padding: 10%;
+  }
+  .achievement-section .section-tag { color: #ff3b4d; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 1rem; text-align: left; width: 100%; }
+  .achievement-section .section-heading { font-size: clamp(1.8rem, 3.8vw, 3.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; color: #ffffff; margin-bottom: 70px; text-align: left; width: 100%; max-width: 100%; word-break: break-word; }
+  .achievement-section .section-subheading { font-size: 1.25rem; line-height: 1.3; font-weight: 600; margin-bottom: 15px; color: #ffffff; text-align: left; }
+
+  .achievement-section .section-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 30px;
+    background: linear-gradient(135deg, #af101a, #ff3b4d); color: white; text-decoration: none; font-weight: 700;
+    font-size: .9rem; text-transform: uppercase; letter-spacing: 1px; border-radius: 2px; border: none; cursor: pointer;
+    transition: all .4s ease; box-shadow: 0 12px 30px rgba(175,16,26,.2); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  .achievement-section .section-btn:hover { transform: translateY(-5px); box-shadow: 0 18px 45px rgba(175,16,26,.3); }
+  .achievement-section .section-btn .material-symbols-outlined { font-size: 1.1rem; transition: transform .4s cubic-bezier(.22,1,.36,1); }
+  .achievement-section .section-btn:hover .material-symbols-outlined { transform: translateX(4px); }
+
+  .achievement-container { flex: 1; max-width: 1400px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+  .bg-map { position: absolute; top: 0; left: 0; width: 60%; height: 60%; background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=60'); background-size: cover; background-position: center; opacity: .05; mix-blend-mode: lighten; pointer-events: none; mask-image: linear-gradient(to bottom right, black 0%, transparent 80%); -webkit-mask-image: linear-gradient(to bottom right, black 0%, transparent 80%); }
+  .bg-rig { position: absolute; bottom: 0; right: 0; width: 40%; height: 60%; background-image: url('https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60'); background-size: cover; background-position: center; opacity: .08; mix-blend-mode: lighten; pointer-events: none; mask-image: linear-gradient(to top left, black 0%, transparent 80%); -webkit-mask-image: linear-gradient(to top left, black 0%, transparent 80%); }
+
+  .achievement-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 90px; }
+  .achievement-item { text-align: center; }
+  .achievement-item h3 {
+    font-size: clamp(4rem, 8vw, 6.5rem); font-weight: 800; line-height: 1; margin: 0 0 15px;
+    background: linear-gradient(180deg, #ffffff 0%, #8a8a8a 100%); -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent; filter: drop-shadow(0 0 15px rgba(175,16,26,.35)); transition: all .4s ease;
+  }
+  .achievement-item:hover h3 { background: linear-gradient(180deg, #ff3b4d 0%, #af101a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 25px rgba(255,59,77,.6)); }
+  .achievement-item .line { width: 40px; height: 2px; background: #af101a; margin: 0 auto 15px; transition: width .4s ease; }
+  .achievement-item:hover .line { width: 60px; background: #ff3b4d; }
+  .achievement-item p { font-size: .875rem; color: rgba(255,255,255,.6); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+
+  .achievement-bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; min-height: 320px; }
+  .promo-card { position: relative; border-radius: 4px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,.4); background: #000000; border: 1px solid rgba(255,255,255,.1); }
+  .promo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .4; transition: opacity .5s ease; }
+  .promo-card:hover img { opacity: .5; }
+  .promo-overlay { position: relative; z-index: 2; padding: 50px; background: linear-gradient(90deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.2) 100%); height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .graph-card { background: #1A1A1A; border: 1px solid rgba(255,255,255,.1); border-radius: 4px; padding: 40px; box-shadow: 0 25px 50px rgba(0,0,0,.4); display: flex; flex-direction: column; justify-content: center; }
+  .chart-container { position: relative; width: 100%; height: 100%; min-height: 220px; }
+
+  @media (max-width: 1024px) { .achievement-section { padding: 10%; min-height: auto; } }
+  @media (max-width: 991px) { .achievement-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 30px; margin-bottom: 60px; } .achievement-bottom-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 768px) { .achievement-section { padding: 10%; min-height: auto; } .achievement-section .section-heading { margin-bottom: 40px; font-size: clamp(1.6rem, 5vw, 2.5rem); } }
+  @media (max-width: 640px) { .achievement-grid { grid-template-columns: repeat(2, 1fr); } .promo-overlay { padding: 30px; } .graph-card { padding: 25px; } .achievement-section .section-btn { padding: 12px 24px; font-size: .8rem; width: 100%; justify-content: center; } }
+  @media (max-width: 480px) { .achievement-section { padding: 8% 6%; } .achievement-grid { gap: 30px 20px; } .achievement-section .section-heading { font-size: clamp(1.4rem, 6vw, 2rem); } }
+
+  /* ============================================================
+     5. PARTNERS SECTION
+     ============================================================ */
+  .partners-section {
+    position: relative; width: 100%; min-height: 100vh; display: flex; flex-direction: column;
+    background: rgba(249,249,249,.85); padding: 10%;
+  }
+  .partners-section .section-tag { color: #af101a; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 1.5rem; text-align: left; }
+  .partners-section .section-heading { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; color: #111111; margin-bottom: 1.5rem; text-align: left; }
+  .partners-section .section-desc { font-size: .875rem; line-height: 1.7; color: #5f5e5e; font-weight: 400; margin: 0; max-width: 450px; text-align: left; }
+
+  .partners-container { flex: 1; max-width: 1400px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+  .bg-industrial-illustration { position: absolute; top: 0; left: 0; width: 60%; height: 100%; background-image: url('https://static.wixstatic.com/media/8db47d_4c17cbf66c49452b9362d11b3bdd4ac9~mv2.webp'); background-size: cover; background-position: center; opacity: .25; pointer-events: none; mask-image: linear-gradient(to right, black 0%, black 40%, transparent 90%); -webkit-mask-image: linear-gradient(to right, black 0%, black 40%, transparent 90%); z-index: 0; }
+  .partners-content { position: relative; }
+  .partners-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .logo-tile { background: #ffffff; border: 1px solid rgba(0,0,0,.06); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 8px; padding: 20px; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; cursor: pointer; }
+  .logo-tile:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,.06); border-color: rgba(175,16,26,.3); }
+  .logo-placeholder { font-weight: 700; font-size: 1.1rem; color: #cccccc; text-transform: uppercase; letter-spacing: 1px; text-align: center; user-select: none; transition: color .3s ease; }
+  .logo-placeholder.small-text { font-size: .85rem; letter-spacing: .5px; }
+  .logo-tile:hover .logo-placeholder { color: #af101a; }
+
+  @media (max-width: 1024px) { .partners-section { padding: 10%; min-height: auto; } .partners-container { gap: 50px; } .partners-grid { gap: 16px; } }
+  @media (max-width: 768px) {
+    .partners-section { padding: 10%; min-height: auto; }
+    .partners-container { grid-template-columns: 1fr; gap: 60px; }
+    .partners-content { text-align: center; }
+    .partners-section .section-tag, .partners-section .section-heading { text-align: center; }
+    .partners-section .section-desc { margin: 0 auto; text-align: center; }
+    .partners-grid { grid-template-columns: repeat(2, 1fr); max-width: 400px; margin: 0 auto; }
+  }
+  @media (max-width: 480px) {
+    .partners-section { padding: 8% 6%; }
+    .partners-grid { gap: 12px; }
+    .logo-tile { padding: 15px; }
+    .logo-placeholder { font-size: .9rem; }
+  }
+
+  /* ============================================================
+     6. TESTIMONIALS SECTION
+     ============================================================ */
+  .testimonial-section { position: relative; width: 100%; display: flex; flex-direction: column; background: #ffffff; }
+  .testimonial-container { flex: 1; display: grid; grid-template-columns: 1fr 1fr; min-height: 600px; max-height: 90vh; }
+  .testimonial-image { position: relative; overflow: hidden; }
+  .testimonial-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 6s cubic-bezier(.22,.61,.36,1); }
+  .testimonial-section:hover .testimonial-image img { transform: scale(1.05); }
+
+  .testimonial-content { position: relative; padding: 10% 10% 10% 5%; display: flex; flex-direction: column; justify-content: center; background: #ffffff; color: #111; overflow: hidden; border-left: 1px solid rgba(0,0,0,.06); }
+  .testimonial-content .section-tag { display: flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 3px; font-weight: 700; color: #af101a; margin-bottom: 1.5rem; text-transform: uppercase; }
+  .testimonial-content .section-tag .material-symbols-outlined { font-size: 18px; }
+  .testimonial-content .section-heading { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; font-weight: 800; color: #111; letter-spacing: -0.03em; margin-bottom: 40px; }
+
+  .bg-pattern { position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,.04) 1px, transparent 1px); background-size: 20px 20px; pointer-events: none; z-index: 0; opacity: 0; transition: opacity 1s ease; }
+  .testimonial-content.active .bg-pattern { opacity: 1; }
+  .content-wrapper { position: relative; z-index: 2; }
+
+  #testimonialSlider { display: grid; position: relative; }
+  .review-block { display: flex; gap: 25px; margin-bottom: 30px; }
+  .avatar { flex-shrink: 0; width: 70px; height: 70px; border-radius: 50%; overflow: hidden; border: 3px solid #af101a; box-shadow: 0 0 20px rgba(175,16,26,.15); }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .review-text-wrapper { position: relative; }
+  .review-title { font-size: 1.25rem; font-weight: 700; color: #111; margin-bottom: 10px; }
+  .review-desc { font-size: clamp(.9rem, 1vw + .4rem, 1rem); line-height: 1.7; color: #666; margin-right: 20px; }
+  .quote-icon { position: absolute; top: -20px; right: -10px; font-family: Georgia, serif; font-size: 80px; color: rgba(0,0,0,.04); line-height: 1; pointer-events: none; }
+  .divider { height: 2px; width: 100%; background: linear-gradient(90deg, #af101a, transparent); margin: 25px 0; border: none; }
+  .client-info { margin-bottom: 40px; }
+  .client-name { font-size: 1.125rem; font-weight: 700; color: #111; margin-bottom: 5px; }
+  .client-role { font-size: .875rem; color: #5f5e5e; text-transform: uppercase; letter-spacing: 1px; }
+
+  .nav-buttons { display: flex; gap: 15px; }
+  .nav-btn { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #af101a, #ff3b4d); color: white; border: none; cursor: pointer; transition: .4s ease; box-shadow: 0 8px 20px rgba(175,16,26,.2); }
+  .nav-btn:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(175,16,26,.3); background: linear-gradient(135deg, #ff3b4d, #af101a); }
+  .nav-btn .material-symbols-outlined { font-size: 24px; }
+
+  .slide-content { grid-column: 1; grid-row: 1; opacity: 0; visibility: hidden; transform: translateX(100%); pointer-events: none; transition: transform .6s cubic-bezier(.22,.61,.36,1), opacity .6s ease, visibility 0s linear .6s; }
+  .slide-content.active { opacity: 1; visibility: visible; transform: translateX(0); pointer-events: auto; transition: transform .6s cubic-bezier(.22,.61,.36,1), opacity .6s ease, visibility 0s linear 0s; }
+  .slide-content.exit-left { opacity: 0; visibility: hidden; transform: translateX(-100%); transition: transform .6s cubic-bezier(.22,.61,.36,1), opacity .6s ease, visibility 0s linear .6s; }
+  .slide-content.exit-right { opacity: 0; visibility: hidden; transform: translateX(100%); transition: transform .6s cubic-bezier(.22,.61,.36,1), opacity .6s ease, visibility 0s linear .6s; }
+  .slide-content.prepare-left { transition: none !important; transform: translateX(-100%); visibility: hidden; opacity: 0; }
+  .slide-content.prepare-right { transition: none !important; transform: translateX(100%); visibility: hidden; opacity: 0; }
+
+  @media (max-width: 1024px) {
+    .testimonial-container { grid-template-columns: 1fr; max-height: none; min-height: auto; }
+    .testimonial-image { height: 50vh; }
+    .testimonial-content { border-left: none; border-top: 1px solid rgba(0,0,0,.06); padding: 10%; }
+  }
+  @media (max-width: 768px) {
+    .testimonial-image { height: 40vh; }
+    .testimonial-content { padding: 10%; }
+    .review-block { flex-direction: column; gap: 15px; }
+    .nav-btn { width: 50px; height: 50px; }
+  }
+  @media (max-width: 480px) {
+    .testimonial-content { padding: 8% 6%; }
+    .testimonial-content .section-heading { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 1. HERO -->
+  <section class="about-hero" id="hero">
+    <div class="about-hero-bg">
+      <img src="https://static.wixstatic.com/media/8db47d_2e98f798f99b4d09a685f628fa154170~mv2.jpeg" alt="About Altra Group">
+    </div>
+    <div class="about-overlay"></div>
+    <div class="about-hero-container">
+      <div class="breadcrumb reveal" style="transition-delay: .2s;">
+        <a href="/">Home</a>
+        <span class="separator">/</span>
+        <span>About Us</span>
+      </div>
+      <h1 class="about-title reveal" style="transition-delay: .4s;">About Us</h1>
+      <div class="hero-accent-line reveal" style="transition-delay: .6s;"></div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT ALTRA GROUP -->
+  <section class="about-intro" id="about">
+    <div class="about-glow"></div>
+    <div class="about-glow-secondary"></div>
+    <div class="about-container">
+      <span class="section-tag reveal">ABOUT ALTRA GROUP</span>
+      <h2 class="section-heading reveal">For over 25 years, Altra Group has been the silent engine behind industrial progress, combining scientific precision with sustainable innovation.</h2>
+      <div class="intro-grid">
+        <div class="intro-item reveal-left">
+          <div class="intro-image">
+            <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Altra Group Mission" loading="lazy">
+          </div>
+          <div class="intro-card">
+            <h3 class="section-subheading">Our Foundation</h3>
+            <p class="section-desc">Established in Ambarnath, Altra Group was built on the belief that chemical manufacturing should be transparent, reliable and driven by uncompromising quality standards.</p>
+          </div>
+        </div>
+        <div class="intro-item reveal-right">
+          <div class="intro-image">
+            <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Altra Group Vision" loading="lazy">
+          </div>
+          <div class="intro-card">
+            <h3 class="section-subheading">Our Vision</h3>
+            <p class="section-desc">We continue to redefine industrial chemistry through advanced formulations, sustainable practices and customer-focused innovation that delivers long-term value.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. JOURNEY -->
+  <section class="journey-section" id="journey">
+    <div class="journey-glow"></div>
+    <div class="journey-container">
+      <span class="section-tag reveal">OUR JOURNEY</span>
+      <h2 class="section-heading reveal">Building Trust Through Decades Of Innovation</h2>
+
+      <div class="timeline-nav reveal" id="timelineNavWrapper">
+        <button class="timeline-btn active" data-year="2000">2000</button>
+        <button class="timeline-btn" data-year="2008">2008</button>
+        <button class="timeline-btn" data-year="2012">2012</button>
+        <button class="timeline-btn" data-year="2026">2026</button>
+      </div>
+
+      <div class="timeline-content" id="timelineContent">
+        <div class="timeline-image reveal-left">
+          <img id="timelineImage" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Altra Journey 2000" loading="lazy">
+        </div>
+        <div class="timeline-text reveal-right">
+          <span class="timeline-year" id="timelineYear">2000</span>
+          <h3 id="timelineTitle">Altra Pure-Chem — Trading Operations Founded</h3>
+          <p id="timelineDescription">The Group began as a trading entity supplying solvents and industrial chemicals, laying the foundation for a leading chemistry group.</p>
+          <ul id="timelineList">
+            <li>Trading operations established</li>
+            <li>Solvents & industrial chemicals supply</li>
+            <li>Customer-first philosophy from day one</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ACHIEVEMENT -->
+  <section class="achievement-section" id="achievement">
+    <div class="bg-map"></div>
+    <div class="bg-rig"></div>
+    <div class="achievement-container">
+      <div class="reveal" style="width: 100%;">
+        <span class="section-tag">ACHIEVEMENT</span>
+        <h2 class="section-heading">Company Achievement</h2>
+      </div>
+
+      <div class="achievement-grid">
+        <div class="achievement-item reveal"><h3>50+</h3><div class="line"></div><p>Drilling Fields</p></div>
+        <div class="achievement-item reveal"><h3>49%</h3><div class="line"></div><p>Market Share</p></div>
+        <div class="achievement-item reveal"><h3>20m</h3><div class="line"></div><p>Tons Produced</p></div>
+        <div class="achievement-item reveal"><h3>25k</h3><div class="line"></div><p>Active Projects</p></div>
+      </div>
+
+      <div class="achievement-bottom-grid">
+        <div class="promo-card reveal-left">
+          <img src="https://static.wixstatic.com/media/8db47d_5cb8bceb824f4b3cae74b8b14bebaa34~mv2.jpeg" alt="Industrial Factory" loading="lazy">
+          <div class="promo-overlay">
+            <span class="section-tag" style="color: #ff3b4d;">START YOUR PROJECT</span>
+            <h3 class="section-subheading" style="font-size: clamp(1.5rem, 2.5vw, 1.75rem);">Metallurgical products of the highest class</h3>
+            <a href="#contact" class="section-btn">Contact Us <span class="material-symbols-outlined">arrow_forward</span></a>
+          </div>
+        </div>
+        <div class="graph-card reveal-right">
+          <div class="chart-container">
+            <svg width="100%" height="100%" viewBox="0 0 400 200" preserveAspectRatio="none">
+              <line x1="0" y1="50" x2="400" y2="50" stroke="#333333" stroke-width="1" />
+              <line x1="0" y1="100" x2="400" y2="100" stroke="#333333" stroke-width="1" />
+              <line x1="0" y1="150" x2="400" y2="150" stroke="#333333" stroke-width="1" />
+              <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:rgba(175,16,26,0.3);stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:rgba(175,16,26,0);stop-opacity:1" />
+                </linearGradient>
+              </defs>
+              <path d="M0,150 L50,120 L100,140 L150,80 L200,100 L250,40 L300,60 L350,20 L400,30 L400,200 L0,200 Z" fill="url(#grad1)" />
+              <polyline points="0,150 50,120 100,140 150,80 200,100 250,40 300,60 350,20 400,30" fill="none" stroke="#af101a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="150" cy="80" r="4" fill="#1A1A1A" stroke="#af101a" stroke-width="2" />
+              <circle cx="250" cy="40" r="4" fill="#1A1A1A" stroke="#af101a" stroke-width="2" />
+              <circle cx="350" cy="20" r="4" fill="#1A1A1A" stroke="#af101a" stroke-width="2" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PARTNERS -->
+  <section class="partners-section" id="partners">
+    <div class="bg-industrial-illustration"></div>
+    <div class="partners-container">
+      <div class="partners-content reveal-left">
+        <span class="section-tag">OUR CLIENTS & PARTNERS</span>
+        <h2 class="section-heading">Trusted By Industry Leaders</h2>
+        <p class="section-desc">Delivering precision intermediates and reliable manufacturing solutions to global pharmaceutical and industrial giants.</p>
+      </div>
+      <div class="partners-grid">
+        <div class="logo-tile reveal-right"><span class="logo-placeholder">Aella</span></div>
+        <div class="logo-tile reveal-right"><span class="logo-placeholder">Aero</span></div>
+        <div class="logo-tile reveal-right"><span class="logo-placeholder small-text">Fsdb Merchant</span></div>
+        <div class="logo-tile reveal-right"><span class="logo-placeholder">Dangote</span></div>
+        <div class="logo-tile reveal-right"><span class="logo-placeholder">Hall</span></div>
+        <div class="logo-tile reveal-right"><span class="logo-placeholder">Arik</span></div>
+        <div class="logo-tile reveal-right"><span class="logo-placeholder">Aella</span></div>
+        <div class="logo-tile reveal-right"><span class="logo-placeholder">Aero</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TESTIMONIALS -->
+  <section class="testimonial-section" id="testimonials">
+    <div class="testimonial-container">
+      <div class="testimonial-image reveal" style="transition-delay: .1s;">
+        <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80" alt="Industrial Worker">
+      </div>
+      <div class="testimonial-content reveal" style="transition-delay: .3s;">
+        <div class="bg-pattern"></div>
+        <div class="content-wrapper">
+          <span class="section-tag"><span class="material-symbols-outlined">settings</span>Testimonials</span>
+          <h2 class="section-heading">What Client Say</h2>
+
+          <div id="testimonialSlider">
+            <div class="slide-content active" data-slide="0">
+              <div class="review-block">
+                <div class="avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Client"></div>
+                <div class="review-text-wrapper">
+                  <h4 class="review-title">Best Company!</h4>
+                  <p class="review-desc">Podcasting operational change management inside workflows to establish a framework. Taking seamless key performance indicators offline.</p>
+                  <div class="quote-icon">"</div>
+                </div>
+              </div>
+              <hr class="divider">
+              <div class="client-info"><h5 class="client-name">John Maxwell</h5><span class="client-role">Team Manager</span></div>
+            </div>
+
+            <div class="slide-content" data-slide="1">
+              <div class="review-block">
+                <div class="avatar"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Client"></div>
+                <div class="review-text-wrapper">
+                  <h4 class="review-title">Outstanding Quality!</h4>
+                  <p class="review-desc">Altra's commitment to high-purity intermediates is unmatched. Their operational efficiency and quality control set a new benchmark in the industry.</p>
+                  <div class="quote-icon">"</div>
+                </div>
+              </div>
+              <hr class="divider">
+              <div class="client-info"><h5 class="client-name">Sarah Jenkins</h5><span class="client-role">Director of Procurement</span></div>
+            </div>
+
+            <div class="slide-content" data-slide="2">
+              <div class="review-block">
+                <div class="avatar"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Client"></div>
+                <div class="review-text-wrapper">
+                  <h4 class="review-title">Highly Reliable Partner</h4>
+                  <p class="review-desc">We've partnered with Altra for over 5 years. Their consistent delivery and strict safety standards make them our go-to supplier for intermediates.</p>
+                  <div class="quote-icon">"</div>
+                </div>
+              </div>
+              <hr class="divider">
+              <div class="client-info"><h5 class="client-name">David Chen</h5><span class="client-role">VP of Operations</span></div>
+            </div>
+
+            <div class="slide-content" data-slide="3">
+              <div class="review-block">
+                <div class="avatar"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" alt="Client"></div>
+                <div class="review-text-wrapper">
+                  <h4 class="review-title">Seamless Supply Chain</h4>
+                  <p class="review-desc">Altra Group has streamlined our supply chain with on-time deliveries and zero defects. Their technical support team is incredibly responsive and knowledgeable.</p>
+                  <div class="quote-icon">"</div>
+                </div>
+              </div>
+              <hr class="divider">
+              <div class="client-info"><h5 class="client-name">Robert Miles</h5><span class="client-role">Supply Chain Director</span></div>
+            </div>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" aria-label="Previous"><span class="material-symbols-outlined">arrow_back</span></button>
+            <button class="nav-btn" id="nextBtn" aria-label="Next"><span class="material-symbols-outlined">arrow_forward</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ONE COMBINED SCRIPT — replaces 6 duplicated observers and
+       removes all the postMessage/ResizeObserver "height reporter"
+       code, which only existed to tell a Wix iframe parent how
+       tall each embedded section was. Not needed on a real page.
+       ============================================================ -->
+  <script>
+    // Scroll-reveal — one observer for the whole page
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => revealObserver.observe(el));
+
+    // Journey timeline switcher
+    (function () {
+      const timelineData = {
+        "2000": { title: "Altra Pure-Chem — Trading Operations Founded", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", description: "The Group began as a trading entity supplying solvents and industrial chemicals, laying the foundation for a leading chemistry group.", points: ["Trading operations established", "Solvents & industrial chemicals supply", "Customer-first philosophy from day one"] },
+        "2008": { title: "Distillation Plant Commissioned", image: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", description: "Strategic expansion into manufacturing with advanced distillation capabilities, transitioning from trading to production.", points: ["Advanced distillation capabilities", "Transition from trading to manufacturing", "Enhanced production infrastructure"] },
+        "2012": { title: "Altra Pharma-Chem Pvt. Ltd. Incorporated", image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", description: "Entry into pharmaceutical and biopharma chemical intermediates with dedicated R&D capabilities.", points: ["Pharma & biopharma intermediates", "Dedicated R&D division established", "Regulatory compliance & quality systems"] },
+        "2026": { title: "Altra Group — Four Entities, Global Reach", image: "https://images.unsplash.com/photo-1581092335895-b51a0b2f6c2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80", description: "Fully integrated group spanning pharma, agro, solvents, and organics — ISO 9001:2015 certified, serving domestic and international markets.", points: ["Four integrated entities under one group", "ISO 9001:2015 certified operations", "Domestic & international market presence"] }
+      };
+
+      const buttons = document.querySelectorAll(".timeline-btn");
+      const contentWrapper = document.getElementById("timelineContent");
+      const navWrapper = document.getElementById("timelineNavWrapper");
+
+      function moveIndicator(btn) {
+        const navRect = navWrapper.getBoundingClientRect();
+        const btnRect = btn.getBoundingClientRect();
+        navWrapper.style.setProperty('--indicator-width', `${btnRect.width}px`);
+        navWrapper.style.setProperty('--indicator-left', `${btnRect.left - navRect.left}px`);
+      }
+
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          if (button.classList.contains('active')) return;
+          buttons.forEach(btn => btn.classList.remove("active"));
+          button.classList.add("active");
+          moveIndicator(button);
+
+          const data = timelineData[button.dataset.year];
+          contentWrapper.classList.add('switching');
+          setTimeout(() => {
+            document.getElementById("timelineYear").innerText = button.dataset.year;
+            document.getElementById("timelineTitle").innerText = data.title;
+            document.getElementById("timelineDescription").innerText = data.description;
+            document.getElementById("timelineImage").src = data.image;
+            document.getElementById("timelineList").innerHTML = data.points.map(p => `<li>${p}</li>`).join('');
+            contentWrapper.classList.remove('switching');
+          }, 400);
+        });
+      });
+
+      window.addEventListener('load', () => {
+        const activeBtn = document.querySelector('.timeline-btn.active');
+        if (activeBtn) moveIndicator(activeBtn);
+      });
+      window.addEventListener('resize', () => {
+        const activeBtn = document.querySelector('.timeline-btn.active');
+        if (activeBtn) moveIndicator(activeBtn);
+      });
+    })();
+
+    // Testimonial slider
+    (function () {
+      const slides = document.querySelectorAll('.slide-content');
+      let currentSlide = 0;
+      let isAnimating = false;
+
+      function changeSlide(index, direction) {
+        if (isAnimating || index === currentSlide) return;
+        isAnimating = true;
+        const currentEl = slides[currentSlide];
+        const nextEl = slides[index];
+
+        nextEl.classList.add(direction === 'next' ? 'prepare-right' : 'prepare-left');
+        void nextEl.offsetWidth;
+        nextEl.classList.remove('prepare-right', 'prepare-left');
+        nextEl.classList.add('active');
+        currentEl.classList.remove('active');
+        currentEl.classList.add(direction === 'next' ? 'exit-left' : 'exit-right');
+
+        setTimeout(() => {
+          currentEl.classList.remove('exit-left', 'exit-right');
+          currentSlide = index;
+          isAnimating = false;
+        }, 600);
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        changeSlide((currentSlide - 1 + slides.length) % slides.length, 'prev');
+      });
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        changeSlide((currentSlide + 1) % slides.length, 'next');
+      });
+    })();
+  </script>
+
+</body>
+</html>
